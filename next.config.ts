@@ -8,7 +8,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/projects/pulsar-cloud",
-        destination: "/projects/pulsar-vpn",
+        destination: "/cases/pulsar-vpn",
+        permanent: true,
+      },
+      {
+        source: "/projects/form",
+        destination: "/cases/pulsar-web",
+        permanent: true,
+      },
+      {
+        source: "/projects/:path*",
+        destination: "/cases/:path*",
         permanent: true,
       },
       {

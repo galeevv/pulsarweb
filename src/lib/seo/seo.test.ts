@@ -25,7 +25,7 @@ describe("SEO foundation", () => {
   it("lets crawlers read demo noindex without advertising indexable URLs", () => {
     vi.stubEnv("NEXT_PUBLIC_DEMO_MODE", "true")
     expect(rootMetadata().robots).toEqual({ index: false, follow: false })
-    expect(pageMetadata("Test", "Test page", "/projects").robots).toEqual({ index: false, follow: false })
+    expect(pageMetadata("Test", "Test page", "/cases").robots).toEqual({ index: false, follow: false })
     expect(sitemap()).toEqual([])
     expect(robots()).toEqual({ rules: { userAgent: "*", allow: "/", disallow: ["/api/"] } })
   })
@@ -33,8 +33,8 @@ describe("SEO foundation", () => {
   it("includes every published case and keeps service prices in sync", () => {
     const urls = sitemap().map(({ url }) => new URL(url).pathname)
     for (const project of publishedProjects) expect(urls).toContain(project.href)
-    expect(urls).not.toContain("/projects/pulsar-cloud")
-    expect(urls).not.toContain("/projects/form")
+    expect(urls).toContain("/cases")
+    expect(urls.some((url) => url === "/projects" || url.startsWith("/projects/"))).toBe(false)
     for (const slug of primaryServiceIds) {
       expect(serviceSeo(slug).description).toContain(serviceCatalog[slug].priceLabel)
     }
@@ -87,7 +87,7 @@ describe("SEO foundation", () => {
       expect(urls.some((url) => url.pathname === `/services/${slug}`)).toBe(
         true
       )
-    expect(urls.some((url) => url.pathname === "/projects/pulsar-vpn")).toBe(
+    expect(urls.some((url) => url.pathname === "/cases/pulsar-vpn")).toBe(
       true
     )
     expect(robots().rules).toMatchObject({ disallow: ["/api/"] })

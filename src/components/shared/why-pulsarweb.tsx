@@ -1,4 +1,5 @@
 import { Gift, MessageCircle, Send } from "lucide-react"
+import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { Section } from "@/components/layout/section"
 import { ButtonLink } from "@/components/shared/button-link"
 import { getTelegramOwnerContact } from "@/lib/env/server"
@@ -11,8 +12,8 @@ import { SupportConversation } from "@/components/shared/support-conversation"
 export function WhyPulsarWeb() {
   return (
     <Section id="why-pulsarweb" aria-labelledby="support-title">
-      <h2 id="support-title" className="home-section-title mb-12 max-w-4xl text-balance md:mb-16">
-        Запустили сайт.<br />Остаёмся на связи.
+      <h2 id="support-title" aria-label="Запустили сайт Остаёмся на связи" className="home-section-title mb-12 max-w-4xl text-balance md:mb-16">
+        <HomeSectionReveal text={"Запустили сайт\nОстаёмся на связи"} />
       </h2>
       <div className="grid gap-6 lg:grid-cols-5 lg:gap-y-8">
         <Card className="marketing-surface relative isolate gap-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-foreground text-background ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-2">

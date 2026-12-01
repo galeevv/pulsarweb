@@ -3,11 +3,12 @@ export const pulsarCloud = {
   casePublished: true,
   name: "Pulsar VPN",
   alternateName: "Pulsar VPN",
-  href: "/projects/pulsar-vpn",
+  href: "/cases/pulsar-vpn",
+  badges: ["VPN-Сервис", "Web-Приложение", "Telegram bot"],
   status: "Запущен",
   cover: {
-    src: "/images/projects/pulsar-vpn/home.webp",
-    alt: "Главный экран кабинета Pulsar VPN на смартфоне",
+    src: "/images/projects/pulsar-vpn/home-and-buy.webp",
+    alt: "Главный экран кабинета Pulsar VPN и панель покупки подписки",
   },
   description:
     "VPN-сервис с личным кабинетом и интеграцией с Telegram.",
@@ -24,6 +25,20 @@ export type ProjectSummary = {
   cover: { src: string; alt: string }
 }
 
+export const pulsarWeb = {
+  id: "pulsar-web",
+  href: "/cases/pulsar-web",
+  title: "PULSAR WEB",
+  description: "Сайт студии: услуги, кейсы и удобный путь от знакомства до заявки.",
+  badges: ["Корпоративный сайт"],
+  releaseYear: 2026,
+  casePublished: true,
+  cover: {
+    src: "/images/projects/pulsar-web/cover-card.webp",
+    alt: "Главная страница PulsarWeb на ноутбуке в металлической студийной сцене",
+  },
+} satisfies ProjectSummary
+
 // Add published cases here: the homepage, project catalog and sitemap share this list.
 export const projects: readonly ProjectSummary[] = [
   {
@@ -33,19 +48,7 @@ export const projects: readonly ProjectSummary[] = [
     badges: ["VPN-Сервис", "Web-Приложение", "Telegram bot"],
     releaseYear: 2026,
   },
-  {
-    id: "pulsar-web",
-    href: "/projects/pulsar-web",
-    title: "PULSAR WEB",
-    description: "Сайт студии: услуги, проекты и удобный путь от знакомства до заявки.",
-    badges: ["Сайт студии"],
-    releaseYear: 2026,
-    casePublished: true,
-    cover: {
-      src: "/images/projects/pulsar-web/cover-card.webp",
-      alt: "Главная страница PulsarWeb на ноутбуке в металлической студийной сцене",
-    },
-  },
+  pulsarWeb,
 ]
 
 export const publishedProjects = projects.filter((project) => project.casePublished)

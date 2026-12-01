@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
   "О студии",
-  "PulsarWeb — небольшая web/software-студия. Создаём сайты, интернет-магазины и Telegram-продукты для бизнеса — от идеи до запуска.",
+  "PulsarWeb — студия веб-разработки. Создаём сайты, интернет-магазины и Telegram-продукты для бизнеса — от идеи до запуска.",
   "/about"
 )
 
@@ -19,8 +19,6 @@ const technologies = [
   "Prisma",
   "PostgreSQL",
   "Docker",
-  "Telegram",
-  "Resend",
 ]
 const benefits = [
   { title: "Прямой контакт", description: "Общение с разработчиком" },
@@ -38,7 +36,7 @@ export default function AboutPage() {
           id="about-title"
           className="home-hero-title break-normal hyphens-none"
         >
-          PulsarWeb — небольшая web/software-студия
+          PulsarWeb — студия веб-разработки
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Создаём сайты, интернет-магазины и Telegram-продукты для бизнеса — от
@@ -48,13 +46,13 @@ export default function AboutPage() {
           <ButtonLink href="/start">
             Обсудить проект{" "}
           </ButtonLink>
-          <ButtonLink href="/projects" variant="outline">
-            Наши проекты{" "}
+          <ButtonLink href="/cases" variant="outline">
+            Наши кейсы{" "}
           </ButtonLink>
         </div>
         <div className="mt-6 flex max-w-4xl flex-col gap-5 md:mt-10">
-          <h2 className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-            Технологии и сервисы
+          <h2 className="text-xs font-medium tracking-widest text-foreground uppercase">
+            Технологии
           </h2>
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground sm:text-base">
             {technologies.map((name) => (

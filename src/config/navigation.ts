@@ -2,7 +2,7 @@ import { FolderOpen, Info, Layers3, MessageSquare } from "lucide-react"
 
 export const navigation = [
   { label: "Услуги", href: "/services", icon: Layers3 },
-  { label: "Проекты", href: "/projects", icon: FolderOpen },
+  { label: "Кейсы", href: "/cases", icon: FolderOpen },
   { label: "О студии", href: "/about", icon: Info },
   { label: "Контакты", href: "/contacts", icon: MessageSquare },
 ] as const

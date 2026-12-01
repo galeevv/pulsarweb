@@ -365,6 +365,22 @@ textarea:focus-visible {
   background: var(--foreground);
   box-shadow: 0 0 0 8px var(--background);
 }
+.process-step-title {
+  transition: color 180ms ease-out;
+}
+
+.process-dot {
+  transition: background-color 180ms ease-out;
+}
+
+.process-timeline [data-highlighted="true"] .process-step[data-active="false"] .process-step-title {
+  color: var(--muted-foreground);
+}
+
+.process-step[data-reached="true"] .process-dot {
+  background-color: var(--primary);
+}
+
 @media (min-width: 768px) {
   .process-track {
     left: calc(50% - 1px);
@@ -524,4 +540,11 @@ body:has(.not-found-page, .error-page) > footer {
   0%, 50% { opacity: 0; transform: translateY(6px); }
   54%, 85% { opacity: 1; transform: translateY(0); }
   89%, 100% { opacity: 0; transform: translateY(6px); }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-legal-document], [data-case-study]) {
+    scroll-behavior: smooth;
+  }
 }

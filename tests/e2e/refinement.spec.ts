@@ -14,8 +14,8 @@ const routes = [
   "/services/corporate-websites",
   "/services/ecommerce",
   "/services/telegram",
-  "/projects",
-  "/projects/pulsar-vpn",
+  "/cases",
+  "/cases/pulsar-vpn",
   "/about",
   "/contacts",
   "/start",
@@ -233,7 +233,7 @@ test("SEO: уникальные заголовки, canonical без query и и
   }
   const sitemap = await (await request.get("/sitemap.xml")).text()
   expect(sitemap).not.toContain("/legal/")
-  expect(sitemap).toContain("/projects/pulsar-vpn")
+  expect(sitemap).toContain("/cases/pulsar-vpn")
   expect(sitemap).not.toContain("/projects/pulsar-cloud")
   const image = await request.get("/opengraph-image")
   expect(image.headers()["content-type"]).toBe("image/png")

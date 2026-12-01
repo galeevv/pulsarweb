@@ -24,7 +24,7 @@ function CoinsLayer() {
     return () => node?.removeEventListener("webglcontextlost", onError, true)
   }, [onError])
   return <div ref={layer} className="hero-webgl-layer absolute inset-0" data-ready={ready && !failed}>
-    {!failed && <GlassCoins onReady={onReady} onError={onError} className="h-full w-full" backgroundColor="#fafafa" colors={["#0071e3", "#a1c9ee"]} pattern="float" count={6} size={0.3} speed={0.35} quality={0.65} interactive={false} glow={0.25} centerX={0.4} />}
+    {!failed && <GlassCoins onReady={onReady} onError={onError} className="h-full w-full" backgroundColor="#fafafa" colors={["#0071e3", "#a1c9ee"]} pattern="float" count={3} size={0.3} speed={0.35} quality={0.65} interactive={false} glow={0.25} centerX={0.4} />}
   </div>
 }
 

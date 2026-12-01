@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { serviceBadges, serviceCatalog } from "@/config/service-catalog"
 import { ButtonLink } from "@/components/shared/button-link"
 import { HomeBadge } from "@/components/shared/home-badge"
@@ -26,7 +27,9 @@ const services = [
 export function HomeServices() {
   return (
     <div>
-      <h2 className="home-section-title mb-12 md:mb-16">Что мы делаем</h2>
+      <h2 className="home-section-title mb-12 md:mb-16">
+        <HomeSectionReveal text="Что мы делаем" />
+      </h2>
       {services.map(({ id, image }) => {
         const service = serviceCatalog[id]
         return (

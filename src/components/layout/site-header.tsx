@@ -16,7 +16,7 @@ export function SiteHeader() {
           >
             <NavigationLinks />
           </nav>
-          <div className="hidden md:block">
+          <div className="hidden md:ml-auto md:block lg:ml-0">
             <ButtonLink href="/start" size="lg">
               Обсудить проект
             </ButtonLink>

@@ -128,6 +128,7 @@ export default async function LegalPage({ params }: LegalPageProps) {
     <Section
       className="pt-10 pb-16 md:pt-16 md:pb-24"
       aria-labelledby="legal-title"
+      data-legal-document=""
     >
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(14rem,17rem)_minmax(0,1fr)] lg:gap-10 xl:gap-14">
         <Card className="marketing-surface min-w-0 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
