@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { serviceCatalog } from "@/config/service-catalog"
@@ -65,7 +65,7 @@ export function ServiceCards({
               className="service-tile group block min-w-0 rounded-3xl"
             >
               <div className="service-visual relative overflow-hidden rounded-3xl bg-muted">
-                <Image
+                <LoadingImage
                   src={image}
                   alt=""
                   fill

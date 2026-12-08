@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { ImageIcon } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
@@ -28,7 +28,7 @@ export function ProjectScreenRows({ screens }: { screens: readonly ProjectScreen
           <div className="grid items-stretch gap-8 py-10 lg:grid-cols-2 lg:gap-12 lg:py-12">
             {screen.image ? (
               <div className="marketing-surface relative aspect-[4/3] self-start overflow-hidden bg-muted">
-                <Image
+                <LoadingImage
                   src={screen.image.src}
                   alt={screen.image.alt}
                   quality={100}

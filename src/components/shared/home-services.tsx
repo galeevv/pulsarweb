@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { serviceBadges, serviceCatalog } from "@/config/service-catalog"
 import { ButtonLink } from "@/components/shared/button-link"
@@ -41,7 +41,7 @@ export function HomeServices() {
             <Separator />
             <div className="grid items-stretch gap-8 py-10 lg:grid-cols-2 lg:gap-12 lg:py-12">
               <div className="relative aspect-[3/2] self-start overflow-hidden rounded-3xl bg-card">
-                <Image
+                <LoadingImage
                   src={`/images/services/covers/${image}.webp`}
                   alt=""
                   fill

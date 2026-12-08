@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { publishedProjects } from "@/config/projects"
 import { HomeProjectCard } from "@/components/shared/home-project-card"
 
@@ -22,7 +22,7 @@ export function LatestProjects({
       releaseYear={project.releaseYear}
       headingLevel={headingLevel}
       cover={
-        <Image
+        <LoadingImage
           src={project.cover.src}
           alt={project.cover.alt}
           quality={100}

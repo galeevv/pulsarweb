@@ -19,7 +19,7 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: websiteJsonLd() }}
       />
       <MarketingHero labelledBy="hero-title">
-        <HomeBadge large>Веб студия</HomeBadge>
+        <HomeBadge className="bg-transparent" large>Веб студия</HomeBadge>
         <h1
           id="hero-title"
           className="home-hero-title break-normal hyphens-none"

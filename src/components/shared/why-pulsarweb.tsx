@@ -9,11 +9,21 @@ import { SupportCoinsBackground } from "@/components/shared/support-coins-backgr
 
 import { SupportConversation } from "@/components/shared/support-conversation"
 
-export function WhyPulsarWeb() {
+export function WhyPulsarWeb({
+  requestHref = "/start",
+  requestLabel = "Обсудить проект",
+  launchedTitle = "Запустили сайт",
+  className,
+}: {
+  requestHref?: string
+  requestLabel?: string
+  launchedTitle?: string
+  className?: string
+} = {}) {
   return (
-    <Section id="why-pulsarweb" aria-labelledby="support-title">
-      <h2 id="support-title" aria-label="Запустили сайт Остаёмся на связи" className="home-section-title mb-12 max-w-4xl text-balance md:mb-16">
-        <HomeSectionReveal text={"Запустили сайт\nОстаёмся на связи"} />
+    <Section id="why-pulsarweb" aria-labelledby="support-title" className={className}>
+      <h2 id="support-title" aria-label={`${launchedTitle} Остаёмся на связи`} className="home-section-title mb-12 max-w-4xl text-balance md:mb-16">
+        <HomeSectionReveal text={`${launchedTitle}\nОстаёмся на связи`} />
       </h2>
       <div className="grid gap-6 lg:grid-cols-5 lg:gap-y-8">
         <Card className="marketing-surface relative isolate gap-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-foreground text-background ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-2">
@@ -35,7 +45,7 @@ export function WhyPulsarWeb() {
             <CardTitle><h3 className="text-2xl tracking-tight sm:text-3xl">Поддержки после запуска</h3></CardTitle>
             <CardDescription className="text-base leading-relaxed text-background/65">Отвечаем на вопросы по сайту и исправляем технические ошибки.</CardDescription>
           </CardHeader>
-          <CardFooter className="relative"><ButtonLink href="/start" className="w-full sm:w-auto">Обсудить проект</ButtonLink></CardFooter>
+          <CardFooter className="relative"><ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink></CardFooter>
         </Card>
         <Card className="marketing-surface gap-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-3">
           <CardContent className="flex min-h-60 flex-col gap-5 sm:min-h-72">

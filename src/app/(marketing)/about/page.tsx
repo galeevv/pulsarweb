@@ -22,7 +22,7 @@ export default function AboutPage() {
   return (
     <MarketingHero labelledBy="about-title">
       <div className="flex w-full flex-col items-center gap-8 text-center">
-        <HomeBadge large>О студии</HomeBadge>
+        <HomeBadge className="bg-transparent" large>О студии</HomeBadge>
         <h1
           id="about-title"
           aria-label="PulsarWeb — студия веб-разработки"

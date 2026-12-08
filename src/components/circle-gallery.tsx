@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { useEffect, useRef, type CSSProperties } from "react"
 import gsap from "gsap"
 import { Draggable } from "gsap/Draggable"
@@ -96,7 +96,7 @@ export function CircleGallery({ images }: CircleGalleryProps) {
             data-circle-card
             className="relative aspect-[4/3] select-none overflow-hidden rounded-lg bg-muted sm:rounded-2xl [@media(hover:hover)_and_(pointer:fine)_and_(prefers-reduced-motion:no-preference)]:pointer-events-auto"
           >
-            <Image
+            <LoadingImage
               src={src}
               alt=""
               fill

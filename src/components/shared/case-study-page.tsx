@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { ArrowDown, Globe, type LucideIcon } from "lucide-react"
 import { Section } from "@/components/layout/section"
 import { ButtonLink } from "@/components/shared/button-link"
@@ -34,7 +34,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       <CaseHeroLayout
         labelledBy="case-title"
         media={
-          <Image
+          <LoadingImage
             src={study.cover.src}
             alt={study.cover.alt}
             fill
@@ -47,7 +47,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <ul aria-label="Категории кейса" className="flex flex-wrap justify-center gap-2 lg:justify-start">
           {study.badges.map((badge) => (
             <li key={badge}>
-              <HomeBadge>{badge}</HomeBadge>
+              <HomeBadge className="bg-transparent">{badge}</HomeBadge>
             </li>
           ))}
         </ul>

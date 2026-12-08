@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 
 export type ApproachVisual = "structure" | "mobile" | "speed"
 
@@ -18,7 +18,7 @@ export function ServiceApproachVisual({
       className="relative flex aspect-[2/1] max-h-56 items-center justify-center overflow-hidden rounded-3xl bg-background/50 sm:rounded-[2rem]"
     >
       {src && (
-        <Image
+        <LoadingImage
           src={src}
           alt=""
           fill

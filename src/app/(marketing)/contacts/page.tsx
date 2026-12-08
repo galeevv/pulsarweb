@@ -24,7 +24,7 @@ export default async function ContactsPage({
   const owner = getTelegramOwnerContact()
   return (
     <MarketingHero labelledBy="contacts-title">
-      <HomeBadge large>Контакты</HomeBadge>
+      <HomeBadge className="bg-transparent" large>Контакты</HomeBadge>
       <h1
         id="contacts-title"
         aria-label="Связаться с PulsarWeb"

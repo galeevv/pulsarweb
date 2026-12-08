@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { HomeHeroSurface } from "@/components/shared/home-hero-surface"
 import { ServiceApproachVisual, type ApproachVisual } from "@/components/shared/service-approach-visual"
 import { Check } from "lucide-react"
@@ -51,7 +51,7 @@ export function ServicePageTemplate({
         <Card className="gap-4 marketing-surface bg-muted pt-0 ring-0">
           <div className="relative aspect-[21/9] overflow-hidden marketing-surface">
             {content.image && (
-              <Image
+              <LoadingImage
                 src={content.image.src}
                 alt={content.image.alt}
                 fill
@@ -81,7 +81,7 @@ export function ServicePageTemplate({
               <Badge
                 key={tag}
                 variant="outline"
-                className="h-auto min-h-7 max-w-full px-3 py-1 text-left whitespace-normal"
+                className="h-auto min-h-7 max-w-full bg-transparent px-3 py-1 text-left whitespace-normal"
               >
                 {tag}
               </Badge>

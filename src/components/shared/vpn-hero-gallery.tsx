@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { LoadingImage } from "@/components/shared/loading-image"
 import { lazy, Suspense } from "react"
 
 const ConcaveCarousel = lazy(() => import("@/components/concave-carousel"))
@@ -15,7 +15,7 @@ export function VpnHeroGallery({ slides }: { slides: Slide[] }) {
       <Suspense
         fallback={
           <div className="relative mx-auto h-full max-w-xl">
-            <Image
+            <LoadingImage
               src={cover.src}
               alt={cover.alt}
               fill

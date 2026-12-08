@@ -10,6 +10,7 @@ import {
   type CSSProperties,
 } from "react";
 import * as THREE from "three";
+import { LoadingImage } from "@/components/shared/loading-image";
 import { cn } from "@/lib/utils";
 
 export interface ConcaveCarouselItem {
@@ -1339,10 +1340,13 @@ export const ConcaveCarousel = forwardRef<ConcaveCarouselHandle, ConcaveCarousel
         <div ref={labelRef} style={labelLayerStyle} />
         {failed && current ? (
           <div style={{ position: "absolute", inset: "14%", display: "grid", placeItems: "center" }}>
-            <img
+            <LoadingImage
               src={current.src}
               alt={current.alt}
-              style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "cover", borderRadius: radius }}
+              fill
+              unoptimized
+              className="object-scale-down"
+              style={{ borderRadius: radius }}
             />
           </div>
         ) : null}
