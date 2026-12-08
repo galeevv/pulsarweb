@@ -1,4 +1,4 @@
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import Image from "next/image"
 import { ArrowDown, Globe, type LucideIcon } from "lucide-react"
 import { Section } from "@/components/layout/section"
@@ -19,8 +19,12 @@ type CaseStudy = {
   productLink?: { href: string; label: string; newTab?: boolean }
   challenge: { lead: string; detail: string }
   screens?: readonly ProjectScreen[]
-  features: readonly { title: string; description: string; icon: LucideIcon }[]
-  technologies: readonly { title: string; items: readonly string[] }[]
+  features: readonly {
+    title: string
+    description: string
+    icon: LucideIcon
+    palette?: readonly { label: string; color: string }[]
+  }[]
   cta: { title: string; description: string; href: string }
 }
 
@@ -84,21 +88,12 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         </p>
       </Section>
 
-      {study.screens?.length ? (
-        <Section aria-labelledby="case-screens-title">
-          <h2 id="case-screens-title" className="home-section-title mb-12 md:mb-16">
-            <HomeSectionReveal text="Интерфейс" />
-          </h2>
-          <ProjectScreenRows screens={study.screens} />
-        </Section>
-      ) : null}
-
       <Section aria-labelledby="case-result-title">
         <h2 id="case-result-title" className="home-section-title mb-12 md:mb-16">
-          <HomeSectionReveal text="Результат" />
+          <HomeSectionReveal text="Что мы сделали" />
         </h2>
         <ul className="grid gap-6 lg:grid-cols-3">
-          {study.features.map(({ title, description, icon: Icon }) => (
+          {study.features.map(({ title, description, icon: Icon, palette }) => (
             <li key={title} className="min-w-0">
               <Card className="marketing-surface h-full bg-background ring-1 ring-border">
                 <CardHeader className="gap-3">
@@ -110,29 +105,32 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
                   </CardTitle>
                   <CardDescription className="text-base leading-relaxed">{description}</CardDescription>
                 </CardHeader>
+                {palette && (
+                  <CardContent>
+                    <ul aria-label="Палитра" className="flex flex-wrap gap-2">
+                      {palette.map(({ label, color }) => (
+                        <li key={label} className="flex items-center gap-2 rounded-full border border-border px-2.5 py-1 text-xs">
+                          <span aria-hidden="true" className="size-3 rounded-full ring-1 ring-border" style={{ backgroundColor: color }} />
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                )}
               </Card>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section aria-labelledby="case-tech-title">
-        <h2 id="case-tech-title" className="home-section-title mb-12 md:mb-16">
-          <HomeSectionReveal text="Технологии" />
-        </h2>
-        <div className="marketing-surface grid gap-7 border border-border px-6 py-7 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
-          {study.technologies.map(({ title, items }) => (
-            <div key={title} className="flex min-w-0 flex-col gap-3">
-              <h3 className="text-sm font-medium">{title}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <li key={item}><HomeBadge>{item}</HomeBadge></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
+      {study.screens?.length ? (
+        <Section aria-labelledby="case-screens-title">
+          <h2 id="case-screens-title" className="home-section-title mb-12 md:mb-16">
+            <HomeSectionReveal text="Интерфейс" />
+          </h2>
+          <ProjectScreenRows screens={study.screens} />
+        </Section>
+      ) : null}
 
       <Section className="pt-0 md:pt-0" aria-labelledby="case-cta-title">
         <div className="marketing-surface overflow-hidden bg-card">

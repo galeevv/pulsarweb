@@ -1,3 +1,4 @@
+import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { MarketingHero } from "@/components/shared/marketing-hero"
 import { ButtonLink } from "@/components/shared/button-link"
 import { HomeBadge } from "@/components/shared/home-badge"
@@ -10,21 +11,11 @@ export const metadata = pageMetadata(
   "/about"
 )
 
-const technologies = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Prisma",
-  "PostgreSQL",
-  "Docker",
-]
 const benefits = [
   { title: "Прямой контакт", description: "Общение с разработчиком" },
   { title: "Веб-аналитика", description: "Метрика и цели" },
   { title: "Запуск", description: "На вашем домене" },
-  { title: "Поддержка", description: "Два месяца включены" },
+  { title: "Поддержка", description: "Два месяца в подарок" },
 ]
 
 export default function AboutPage() {
@@ -34,9 +25,10 @@ export default function AboutPage() {
         <HomeBadge large>О студии</HomeBadge>
         <h1
           id="about-title"
+          aria-label="PulsarWeb — студия веб-разработки"
           className="home-hero-title break-normal hyphens-none"
         >
-          PulsarWeb — студия веб-разработки
+          <HomeSectionReveal text="PulsarWeb — студия веб-разработки" className="inline" />
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Создаём сайты, интернет-магазины и Telegram-продукты для бизнеса — от
@@ -49,16 +41,6 @@ export default function AboutPage() {
           <ButtonLink href="/cases" variant="outline">
             Наши кейсы{" "}
           </ButtonLink>
-        </div>
-        <div className="mt-6 flex max-w-4xl flex-col gap-5 md:mt-10">
-          <h2 className="text-xs font-medium tracking-widest text-foreground uppercase">
-            Технологии
-          </h2>
-          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground sm:text-base">
-            {technologies.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
         </div>
         <div className="mt-4 w-full md:mt-8">
           <Separator />

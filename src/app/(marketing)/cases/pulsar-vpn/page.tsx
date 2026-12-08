@@ -87,24 +87,6 @@ export default function PulsarVpnPage() {
           icon: Server,
         },
       ],
-      technologies: [
-        {
-          title: "Frontend",
-          items: ["Next.js 16.2.6", "React 19.2.4", "TypeScript", "Tailwind CSS 4", "shadcn base-luma", "Base UI"],
-        },
-        {
-          title: "Backend",
-          items: ["Node.js", "Route Handlers", "Server Actions", "Worker", "Prisma 7.8", "SQLite", "better-sqlite3", "Zod"],
-        },
-        {
-          title: "Интеграции",
-          items: ["Resend", "Telegram Bot API", "Plata", "Remnawave", "VPN-клиенты"],
-        },
-        {
-          title: "Инфраструктура",
-          items: ["Linux", "systemd", "Nginx", "Shell-скрипты", "Docker"],
-        },
-      ],
       cta: {
         title: "Ваш продукт — следующий.",
         description: "Обсудим интерфейс, логику и запуск вашего сервиса.",

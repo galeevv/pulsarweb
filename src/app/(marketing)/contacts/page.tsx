@@ -1,3 +1,4 @@
+import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { Send } from "lucide-react"
 import { redirect } from "next/navigation"
 import { MarketingHero } from "@/components/shared/marketing-hero"
@@ -26,9 +27,10 @@ export default async function ContactsPage({
       <HomeBadge large>Контакты</HomeBadge>
       <h1
         id="contacts-title"
+        aria-label="Связаться с PulsarWeb"
         className="home-hero-title break-normal hyphens-none"
       >
-        Связаться с PulsarWeb
+        <HomeSectionReveal text="Связаться с PulsarWeb" className="inline" />
       </h1>
       <p className="hero-intro-description max-w-2xl text-lg leading-relaxed text-foreground/90">
         По вопросам проектов и сотрудничества можно написать напрямую в Telegram

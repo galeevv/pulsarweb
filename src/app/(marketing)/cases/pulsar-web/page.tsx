@@ -1,4 +1,4 @@
-import { Bell, ClipboardList, Database, FolderOpen, Layers, LayoutGrid } from "lucide-react"
+import { Bell, ChartNoAxesCombined, Files, LayoutGrid, Palette, Search } from "lucide-react"
 import { CaseStudyPage } from "@/components/shared/case-study-page"
 import { pulsarWeb } from "@/config/projects"
 import { pageMetadata } from "@/lib/seo"
@@ -99,41 +99,41 @@ export default function PulsarWebProjectPage() {
       screens,
       features: [
         {
+          title: "16 страниц",
+          description: "Главная, каталог и 5 страниц услуг, каталог и 2 кейса, страницы о студии и контактов, форма заявки и 3 правовых документа.",
+          icon: Files,
+        },
+        {
           title: "Дизайн-система",
-          description: "Единая типографика, компоненты и адаптивные макеты для всех страниц.",
+          description: "Общие компоненты и адаптивная сетка для страниц студии.",
           icon: LayoutGrid,
         },
         {
-          title: "Каталог услуг",
-          description: "Страницы направлений с составом работ и переходом к заявке.",
-          icon: Layers,
+          title: "Визуальный стиль",
+          description: "Тёмная палитра, синий акцент и шрифт Inter.",
+          icon: Palette,
+          palette: [
+            { label: "Фон", color: "var(--background)" },
+            { label: "Карточки", color: "var(--card)" },
+            { label: "Текст", color: "var(--foreground)" },
+            { label: "Акцент", color: "var(--primary)" },
+          ],
         },
         {
-          title: "Портфолио",
-          description: "Каталог кейсов с задачами, экранами и результатами проектов.",
-          icon: FolderOpen,
+          title: "SEO, GEO и AEO",
+          description: "Метаданные, карта сайта и структурированные данные.",
+          icon: Search,
         },
         {
-          title: "Пошаговая заявка",
-          description: "Выбор направления, описание задачи и контакт для связи.",
-          icon: ClipboardList,
-        },
-        {
-          title: "Обработка заявок",
-          description: "Заявки сохраняются в базе вместе с источником обращения и UTM-метками, если они доступны.",
-          icon: Database,
+          title: "Веб-аналитика",
+          description: "Яндекс Метрика с целями. UTM-метки сохраняются вместе с заявкой.",
+          icon: ChartNoAxesCombined,
         },
         {
           title: "Уведомления",
           description: "После сохранения заявки студия получает уведомление в Telegram.",
           icon: Bell,
         },
-      ],
-      technologies: [
-        { title: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Base UI"] },
-        { title: "Backend", items: ["Node.js", "Route Handlers", "Prisma", "SQLite", "Zod"] },
-        { title: "Интеграции", items: ["Telegram Bot API"] },
-        { title: "Графика", items: ["Three.js", "React Three Fiber"] },
       ],
       cta: {
         title: "Ваш сайт — следующий.",
