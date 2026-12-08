@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator"
 
 export function SiteFooter() {
   return (
-    <footer className="bg-muted/30 py-6">
+    <footer className="bg-background py-6">
       <Container>
         <div className="glass-panel px-6 py-5 sm:py-6">
           <div className="flex flex-wrap items-center justify-between gap-4">

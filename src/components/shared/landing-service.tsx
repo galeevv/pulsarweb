@@ -117,20 +117,7 @@ export function LandingService() {
             От первой задачи до опубликованного лендинга с аналитикой и готовностью к рекламе
           </p>
         </div>
-        <div className="marketing-surface border border-border bg-card p-2 sm:p-3">
-          <div className="@container">
-            <Pipeline
-              nodes={pipelineNodes}
-              edges={pipelineEdges}
-              ariaLabel="Этапы проекта: задача, дизайн, разработка, запуск"
-              theme="dark"
-              accentColor="var(--primary)"
-              height={110}
-              className="min-h-[388px] @min-[744px]:min-h-[110px]"
-            />
-          </div>
-        </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           <Card className="marketing-surface flex min-h-0 flex-col gap-0 bg-muted pb-0 ring-0">
             <CardHeader className="gap-3 sm:[--card-spacing:--spacing(8)]">
               <CardTitle><h3 className="text-2xl tracking-tight sm:text-3xl">Структура и дизайн</h3></CardTitle>
@@ -146,6 +133,22 @@ export function LandingService() {
           </Card>
           <FeatureCards items={turnkeyItems} />
         </div>
+        <Card className="marketing-surface mt-6 gap-0 bg-card pb-2 ring-1 ring-border sm:pb-3">
+          <CardHeader className="sm:[--card-spacing:--spacing(8)]">
+            <CardTitle><h3 className="text-xl tracking-tight">Этапы работы</h3></CardTitle>
+          </CardHeader>
+          <div className="@container mx-2 sm:mx-3">
+            <Pipeline
+              nodes={pipelineNodes}
+              edges={pipelineEdges}
+              ariaLabel="Этапы проекта: задача, дизайн, разработка, запуск"
+              theme="dark"
+              accentColor="var(--primary)"
+              height={110}
+              className="min-h-[388px] @min-[744px]:min-h-[110px]"
+            />
+          </div>
+        </Card>
       </Section>
 
       <Section aria-labelledby="landing-ready">
