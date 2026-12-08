@@ -1,168 +1,163 @@
 import { LoadingImage } from "@/components/shared/loading-image"
-import { HomeHeroSurface } from "@/components/shared/home-hero-surface"
-import { ServiceApproachVisual, type ApproachVisual } from "@/components/shared/service-approach-visual"
-import { Check } from "lucide-react"
 import { Section } from "@/components/layout/section"
 import { ButtonLink } from "@/components/shared/button-link"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
+import { HomeBadge } from "@/components/shared/home-badge"
+import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
+import { LandingCardOrbit } from "@/components/shared/landing-card-orbit"
+import { MarketingHero } from "@/components/shared/marketing-hero"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Pipeline, type PipelineNode } from "@/components/pipeline"
+import { WhyPulsarWeb } from "@/components/shared/why-pulsarweb"
+import { cn } from "@/lib/utils"
+import { serviceCatalog } from "@/config/service-catalog"
+import type { DetailService, ServiceFeature, ServicePageContent } from "@/config/service-page-content"
 import { projectRequestHref } from "@/modules/leads/domain/request-config"
-import type { primaryServiceIds } from "@/config/service-catalog"
 
-export type ServicePageContent = {
-  service: (typeof primaryServiceIds)[number] | "support"
-  title: string
-  description: string
-  image?: { src: string; alt: string }
-  badges: readonly string[]
-  approach: readonly {
-    title: string
-    description: string
-    visual?: ApproachVisual
-    image?: string
-  }[]
-  support: { title: string; description: string }
-  included: readonly { title: string; items: readonly string[] }[]
-  includedTitle?: string
-  duration: string
-  price: string
-  cta: { title: string; label: string }
-  showPriceBesideCta?: boolean
+const deliverablesTitle = "Что мы сделаем"
+const useCasesTitle = "Для каких задач подходит"
+const stageIds = ["brief", "design", "build", "launch"] as const
+const stageIcons = ["chat", "layers", "code", "rocket"] as const
+const pipelineEdges: [string, string][] = [["brief", "design"], ["design", "build"], ["build", "launch"]]
+
+function FeatureCards({ items, visualSide = "left" }: { items: readonly ServiceFeature[]; visualSide?: "left" | "right" }) {
+  return (
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+      {items.map(({ title, description, icon: Icon, visual }) => (
+        <li key={title} className={cn(
+          "min-w-0",
+          visual && "sm:col-span-2 lg:row-span-2 lg:row-start-1",
+          visual && (visualSide === "right" ? "lg:col-start-3" : "lg:col-start-1")
+        )}>
+          <Card size={visual ? "default" : "sm"} className={cn(
+            "marketing-surface h-full bg-card ring-1 ring-border",
+            visual && "gap-4 sm:grid sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:items-center"
+          )}>
+            <CardHeader className={cn("gap-3", visual && "max-sm:order-last")}>
+              <div className="grid size-10 place-items-center rounded-xl bg-background text-foreground">
+                <Icon className="size-5" aria-hidden="true" />
+              </div>
+              <CardTitle><h3 className="text-xl tracking-tight">{title}</h3></CardTitle>
+              <CardDescription className="max-w-md text-base leading-relaxed">{description}</CardDescription>
+            </CardHeader>
+            {visual && <LandingCardOrbit {...visual} className="h-28 sm:h-40 lg:h-56" />}
+          </Card>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
-export function ServicePageTemplate({
-  content,
-}: {
+export function ServicePageTemplate({ serviceId, content }: {
+  serviceId: DetailService
   content: ServicePageContent
 }) {
+  const service = serviceCatalog[serviceId]
+  const requestHref = projectRequestHref(serviceId)
+  const { image, duration, requestLabel, launchedTitle, useCases, deliverables, basePriceItems, stages } = content
+  const pipelineNodes: PipelineNode[] = stages.map(([title, description, status], index) => ({
+    id: stageIds[index], icon: stageIcons[index], title, description, status,
+  }))
+
   return (
     <>
-      <Section
-        className="pt-6 pb-0 md:pt-10 md:pb-0"
-        aria-labelledby="service-title"
-      >
-        <Card className="gap-4 marketing-surface bg-muted pt-0 ring-0">
-          <div className="relative aspect-[21/9] overflow-hidden marketing-surface">
-            {content.image && (
-              <LoadingImage
-                src={content.image.src}
-                alt={content.image.alt}
-                fill
-                unoptimized
-                className="object-cover"
-                preload
-              />
-            )}
-            {!content.image && (
-              <div aria-hidden="true" className="absolute inset-0 bg-background/50" />
-            )}
-          </div>
-          <CardHeader className="gap-4">
-              <CardTitle>
-                <h1 id="service-title" className="home-section-title">{content.title}</h1>
-              </CardTitle>
-              <CardDescription className="max-w-2xl text-base leading-relaxed sm:text-lg">
-                {content.description}
-              </CardDescription>
-              {content.showPriceBesideCta && (
-                <p className="text-base font-medium">{content.price}</p>
-              )}
-          </CardHeader>
-          <CardContent className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-2">
-            {content.badges.map((tag) => (
-              <Badge
-                key={tag}
-                variant="outline"
-                className="h-auto min-h-7 max-w-full bg-transparent px-3 py-1 text-left whitespace-normal"
-              >
-                {tag}
-              </Badge>
-            ))}
+      <MarketingHero labelledBy="service-title">
+        <div className="grid w-full items-center justify-items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="flex w-full min-w-0 flex-col items-center gap-5 lg:items-start lg:text-left">
+            <HomeBadge className="bg-transparent">{content.badge ?? "Разработка под ключ"}</HomeBadge>
+            <h1 id="service-title" aria-label={service.shortTitle} className="home-hero-title break-normal hyphens-none">
+              <HomeSectionReveal text={service.shortTitle} className="inline" />
+            </h1>
+            <p className="max-w-md text-base leading-relaxed text-foreground/90 sm:text-lg">
+              {service.description}
+            </p>
+            <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 lg:justify-start">
+              <p className="text-2xl font-medium tracking-tight sm:text-3xl">{service.priceLabel}</p>
+              <p className="text-sm text-muted-foreground">{duration}</p>
             </div>
-            <ButtonLink
-              href={projectRequestHref(content.service)}
-              aria-label={`${content.cta.label} — ${content.price}`}
-              className="w-full shrink-0 md:w-auto"
-            >
-              {content.showPriceBesideCta ? content.cta.label : content.price}
-            </ButtonLink>
-          </CardContent>
+            {"priceNote" in service && <p className="text-sm text-muted-foreground">{service.priceNote}</p>}
+            <ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink>
+          </div>
+          <div className="marketing-surface relative aspect-video w-full max-w-[42rem] overflow-hidden bg-muted ring-1 ring-border">
+            <LoadingImage
+              src={image.src}
+              alt={image.alt}
+              fill
+              loading="eager"
+              sizes="(max-width: 703px) calc(100vw - 32px), (max-width: 1023px) 672px, (max-width: 1400px) 50vw, 672px"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </MarketingHero>
+
+      <Section aria-labelledby="landing-use-cases">
+        <h2 id="landing-use-cases" aria-label={useCasesTitle} className="home-section-title mb-12 md:mb-16">
+          <HomeSectionReveal text={useCasesTitle} />
+        </h2>
+        <FeatureCards items={useCases} visualSide="right" />
+      </Section>
+
+      <Section aria-labelledby="landing-turnkey">
+        <h2 id="landing-turnkey" aria-label={deliverablesTitle} className="home-section-title mb-12 max-w-4xl text-balance md:mb-16">
+          <HomeSectionReveal text={deliverablesTitle} />
+        </h2>
+        <FeatureCards items={deliverables} />
+        <Card className="marketing-surface mt-6 gap-0 bg-card pb-2 ring-1 ring-border sm:pb-3">
+          <CardHeader className="sm:[--card-spacing:--spacing(8)]">
+            <CardTitle><h3 className="text-xl tracking-tight max-sm:text-center">Этапы работы</h3></CardTitle>
+          </CardHeader>
+          <div className="@container mx-2 sm:mx-3">
+            <Pipeline
+              nodes={pipelineNodes}
+              edges={pipelineEdges}
+              ariaLabel={`${content.ongoingSupport ? "Этапы работы" : "Этапы проекта"}: ${stages.map(([title]) => title).join(", ")}`}
+              theme="dark"
+              accentColor="var(--primary)"
+              height={110}
+              className="min-h-[388px] @min-[744px]:min-h-[110px]"
+            />
+          </div>
         </Card>
       </Section>
-      <Section className="pb-0 md:pb-0" aria-labelledby="service-approach">
-        <h2 id="service-approach" className="home-section-title mb-10 md:mb-12">
-          Наш подход
+
+      <Section aria-labelledby="landing-price">
+        <h2 id="landing-price" aria-label="Из чего складывается стоимость" className="home-section-title mb-12 md:mb-16">
+          <HomeSectionReveal text="Из чего складывается стоимость" />
         </h2>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {content.approach.map((item) => (
-            <Card
-              key={item.title}
-              className="h-full gap-5 rounded-3xl pt-0 ring-0 sm:rounded-[2rem]"
-            >
-              <ServiceApproachVisual kind={item.visual} image={item.image} />
-              <CardHeader>
-                <CardTitle>
-                  <h3 className="text-2xl tracking-tight">{item.title}</h3>
-                </CardTitle>
-                <CardDescription className="leading-relaxed">
-                  {item.description}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      </Section>
-      <Section className="pb-0 md:pb-0" aria-labelledby="service-included">
-        <h2 id="service-included" className="home-section-title mb-10 md:mb-12">
-          {content.includedTitle ?? "Что входит в проект"}
-        </h2>
-        <Separator />
-        <div className="grid gap-8 py-8 md:py-10 lg:grid-cols-3 lg:gap-10">
-          {content.included.map((group) => (
-            <div key={group.title} className="flex flex-col gap-5">
-              <h3 className="text-xl font-medium tracking-tight">{group.title}</h3>
-              <ul className="flex flex-col gap-3">
-                {group.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    <Check aria-hidden="true" className="mt-1 size-4 shrink-0" />
-                    <span>{item}</span>
-                  </li>
+        <div className="grid gap-6 lg:grid-cols-5">
+          <Card className="marketing-surface bg-card ring-1 ring-border lg:col-span-3">
+            <CardContent className="grid gap-3 sm:[--card-spacing:--spacing(8)]">
+              <h3 className="text-xl font-medium tracking-tight">В базовую стоимость входит</h3>
+              <dl className="divide-y divide-border">
+                {basePriceItems.map(({ title, description }) => (
+                  <div key={title} className="grid gap-1 py-3 last:pb-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-5">
+                    <dt className="text-base font-medium">{title}</dt>
+                    <dd className="text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</dd>
+                  </div>
                 ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <Separator />
-      </Section>
-      <Section aria-labelledby="service-cta">
-        <div className="overflow-hidden marketing-surface bg-card">
-          <HomeHeroSurface>
-            <div className="bg-linear-to-r from-card via-card/90 to-transparent px-6 py-10 sm:px-12 sm:py-12 lg:px-16">
-              <div className="flex max-w-xl flex-col items-start gap-5">
-                <p className="text-sm text-muted-foreground">{content.price} · {content.duration}</p>
-                <h2 id="service-cta" className="text-3xl font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl">
-                  {content.cta.title}
-                </h2>
-                <div className="flex flex-col gap-2">
-                  <p className="text-base font-medium">{content.support.title}</p>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{content.support.description}</p>
-                </div>
-                <ButtonLink href={projectRequestHref(content.service)} className="mt-2 w-full sm:w-auto">
-                  {content.cta.label}
-                </ButtonLink>
-              </div>
-            </div>
-          </HomeHeroSurface>
+              </dl>
+            </CardContent>
+          </Card>
+          <Card className="marketing-surface justify-end bg-card ring-1 ring-border lg:col-span-2">
+            <LandingCardOrbit look="bands" className="min-h-40 flex-1" />
+            <CardHeader className="gap-3 sm:[--card-spacing:--spacing(8)]">
+              <p className="text-sm text-muted-foreground">Базовая стоимость</p>
+              <CardTitle className="text-3xl tracking-tight sm:text-4xl">{service.priceLabel}</CardTitle>
+              <CardDescription className="text-base leading-relaxed">
+                {"priceNote" in service ? service.priceNote : content.ongoingSupport ? "Стоимость согласуем после проверки проекта." : "Состав проекта и смету согласуем до начала разработки."}
+              </CardDescription>
+            </CardHeader>
+          </Card>
         </div>
       </Section>
+
+      <WhyPulsarWeb
+        requestHref={requestHref}
+        requestLabel={requestLabel}
+        launchedTitle={launchedTitle}
+        ongoingSupport={content.ongoingSupport}
+        className="pt-0 md:pt-0"
+      />
     </>
   )
 }

@@ -14,39 +14,53 @@ export function WhyPulsarWeb({
   requestLabel = "Обсудить проект",
   launchedTitle = "Запустили сайт",
   className,
+  ongoingSupport,
 }: {
   requestHref?: string
   requestLabel?: string
   launchedTitle?: string
   className?: string
+  ongoingSupport?: { title: string; description: string }
 } = {}) {
   return (
     <Section id="why-pulsarweb" aria-labelledby="support-title" className={className}>
       <h2 id="support-title" aria-label={`${launchedTitle} Остаёмся на связи`} className="home-section-title mb-12 max-w-4xl text-balance md:mb-16">
         <HomeSectionReveal text={`${launchedTitle}\nОстаёмся на связи`} />
       </h2>
-      <div className="grid gap-6 lg:grid-cols-5 lg:gap-y-8">
-        <Card className="marketing-surface relative isolate gap-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-foreground text-background ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-2">
-          <SupportCoinsBackground />
-          <CardContent className="relative flex min-h-60 flex-col gap-5 sm:min-h-72">
-            <div className="flex items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background/5"><Gift className="size-5" aria-hidden="true" /></div>
-              <div><p className="font-medium">Подарок от PulsarWeb</p><p className="text-xs text-background/65">Включён в разработку</p></div>
-            </div>
-            <Separator className="bg-background/15" />
-            <div className="flex flex-1 items-center py-6">
-              <p className="flex items-baseline gap-3">
-                <span className="text-[7rem] leading-none font-medium tracking-tighter sm:text-[8rem]">2</span>
-                <span className="text-2xl tracking-tight">месяца</span>
-              </p>
-            </div>
-          </CardContent>
-          <CardHeader className="relative content-start gap-3">
-            <CardTitle><h3 className="text-2xl tracking-tight sm:text-3xl">Поддержки после запуска</h3></CardTitle>
-            <CardDescription className="text-base leading-relaxed text-background/65">Отвечаем на вопросы по сайту и исправляем технические ошибки.</CardDescription>
-          </CardHeader>
-          <CardFooter className="relative"><ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink></CardFooter>
-        </Card>
+      <div className="grid gap-6 [reading-flow:grid-rows] lg:grid-cols-5 lg:gap-y-8">
+        {ongoingSupport ? (
+          <Card className="marketing-surface justify-center bg-card ring-1 ring-border max-lg:row-start-2 lg:col-span-2 lg:row-span-3">
+            <CardHeader className="gap-3 sm:[--card-spacing:--spacing(8)]">
+              <CardTitle><h3 className="text-2xl tracking-tight sm:text-3xl">{ongoingSupport.title}</h3></CardTitle>
+              <CardDescription className="text-base leading-relaxed">{ongoingSupport.description}</CardDescription>
+            </CardHeader>
+            <CardFooter className="sm:[--card-spacing:--spacing(8)]">
+              <ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink>
+            </CardFooter>
+          </Card>
+        ) : (
+          <Card className="marketing-surface relative isolate gap-8 max-lg:row-start-2 lg:row-span-3 lg:grid lg:grid-rows-subgrid bg-foreground text-background ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-2">
+            <SupportCoinsBackground />
+            <CardContent className="relative flex min-h-60 flex-col gap-5 sm:min-h-72">
+              <div className="flex items-center gap-3">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background/5"><Gift className="size-5" aria-hidden="true" /></div>
+                <div><p className="font-medium">Подарок от PulsarWeb</p><p className="text-xs text-background/65">Включён в разработку</p></div>
+              </div>
+              <Separator className="bg-background/15" />
+              <div className="flex flex-1 items-center py-6">
+                <p className="flex items-baseline gap-3">
+                  <span className="text-[7rem] leading-none font-medium tracking-tighter sm:text-[8rem]">2</span>
+                  <span className="text-2xl tracking-tight">месяца</span>
+                </p>
+              </div>
+            </CardContent>
+            <CardHeader className="relative content-start gap-3">
+              <CardTitle><h3 className="text-2xl tracking-tight sm:text-3xl">Поддержки после запуска</h3></CardTitle>
+              <CardDescription className="text-base leading-relaxed text-background/65">Отвечаем на вопросы по сайту и исправляем технические ошибки.</CardDescription>
+            </CardHeader>
+            <CardFooter className="relative"><ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink></CardFooter>
+          </Card>
+        )}
         <Card className="marketing-surface gap-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-3">
           <CardContent className="flex min-h-60 flex-col gap-5 sm:min-h-72">
             <div className="flex items-center gap-3">

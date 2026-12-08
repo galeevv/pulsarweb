@@ -1,7 +1,5 @@
-import { LandingService } from "@/components/shared/landing-service"
-import { CorporateService } from "@/components/shared/corporate-service"
 import { ServicePageTemplate } from "@/components/shared/service-page-template"
-import { additionalServiceContent } from "@/config/service-page-content"
+import { servicePageContent } from "@/config/service-page-content"
 import { notFound } from "next/navigation"
 import { getService, primaryServices } from "@/config/services"
 import { pageMetadata } from "@/lib/seo"
@@ -31,11 +29,5 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const service = getService(slug)
   if (!service) notFound()
 
-  if (slug === "landing-pages") return <LandingService />
-  if (slug === "corporate-websites") return <CorporateService />
-
-  if (slug === "ecommerce" || slug === "telegram") {
-    return <ServicePageTemplate content={additionalServiceContent[slug]} />
-  }
-  notFound()
+  return <ServicePageTemplate serviceId={service.slug} content={servicePageContent[service.slug]} />
 }

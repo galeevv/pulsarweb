@@ -2,6 +2,7 @@ import { LoadingImage } from "@/components/shared/loading-image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { serviceCatalog } from "@/config/service-catalog"
+import { cn } from "@/lib/utils"
 
 const catalogOrder = [
   "landing-pages",
@@ -55,14 +56,18 @@ export function ServiceCards({
       {showHeading && (
         <h2 className="home-section-title mb-12 md:mb-16">Что мы делаем</h2>
       )}
-      <div className="service-grid">
+      <div className="service-grid [reading-flow:grid-rows]">
         {serviceCards.map(
           ({ slug, title, description, href, price, image, imageClass }) => (
             <Link
               key={slug}
               href={href}
               aria-labelledby={"service-card-" + slug}
-              className="service-tile group block min-w-0 rounded-3xl"
+              className={cn(
+                "service-tile group block min-w-0 rounded-3xl",
+                slug === "ecommerce" && "max-md:row-start-3",
+                slug === "telegram" && "max-md:row-start-4"
+              )}
             >
               <div className="service-visual relative overflow-hidden rounded-3xl bg-muted">
                 <LoadingImage
