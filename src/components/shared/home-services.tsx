@@ -1,3 +1,4 @@
+import { ServiceNavigationPending } from "@/components/shared/service-navigation-pending"
 import { LoadingImage } from "@/components/shared/loading-image"
 import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { serviceBadges, serviceCatalog } from "@/config/service-catalog"
@@ -75,6 +76,7 @@ export function HomeServices() {
                   aria-label={`${service.shortTitle} — ${service.priceLabel}`}
                 >
                   {service.priceLabel}
+                  <ServiceNavigationPending />
                 </ButtonLink>
               </div>
             </div>

@@ -1,4 +1,8 @@
-import { primaryServiceIds, serviceCatalog } from "./service-catalog"
+import {
+  primaryServiceIds,
+  serviceCatalog,
+  telegramMiniAppPrice,
+} from "./service-catalog"
 
 type ServiceSlug = (typeof primaryServiceIds)[number]
 
@@ -17,8 +21,12 @@ const descriptions: Record<ServiceSlug, string> = {
 }
 
 export function serviceSeo(slug: ServiceSlug) {
+  const price = serviceCatalog[slug].priceLabel
   return {
     title: titles[slug],
-    description: `${descriptions[slug]} Стоимость ${serviceCatalog[slug].priceLabel}.`,
+    description:
+      slug === "telegram"
+        ? `${descriptions[slug]} Бот — ${price}, Mini App — ${telegramMiniAppPrice}.`
+        : `${descriptions[slug]} Стоимость ${price}.`,
   }
 }

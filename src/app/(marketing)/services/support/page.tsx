@@ -6,8 +6,8 @@ import { pageMetadata } from "@/lib/seo"
 const support = serviceCatalog.support
 
 export const metadata = pageMetadata(
-  support.shortTitle,
-  support.description,
+  "Техническое сопровождение сайтов и веб-проектов",
+  `Сопровождение ${support.priceLabel} за проект. Мониторинг, резервные копии, обновления и помощь при технических сбоях.`,
   "/services/support"
 )
 

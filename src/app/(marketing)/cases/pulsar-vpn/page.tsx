@@ -4,7 +4,7 @@ import { pulsarCloud } from "@/config/projects"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
-  pulsarCloud.name,
+  "Pulsar VPN: разработка личного кабинета",
   "VPN-сервис с личным кабинетом, управлением подпиской, устройствами и поддержкой.",
   pulsarCloud.href
 )

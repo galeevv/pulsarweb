@@ -4,8 +4,8 @@ import { pulsarWeb } from "@/config/projects"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
-  pulsarWeb.title,
-  "Сайт студии PulsarWeb: услуги, портфолио и пошаговая заявка на проект.",
+  "Кейс разработки сайта студии",
+  "Кейс PulsarWeb: разработка собственного сайта студии с каталогом услуг, портфолио и пошаговой формой заявки.",
   pulsarWeb.href
 )
 

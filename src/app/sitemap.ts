@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (process.env.NEXT_PUBLIC_DEMO_MODE === "true") return []
   const paths = [
     "/",
-    "/start",
     "/services/support",
     ...navigation.map(({ href }) => href),
     ...services.map((service) => `/services/${service.slug}`),

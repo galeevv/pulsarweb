@@ -3,7 +3,7 @@ import { ServiceCards } from "@/components/shared/service-cards"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
-  "Услуги",
+  "Услуги веб-разработки и сопровождения",
   "Лендинги под рекламу, корпоративные сайты, интернет-магазины и бизнес в Telegram. Разработка под ключ и техническое сопровождение.",
   "/services"
 )

@@ -1,3 +1,4 @@
+import { ServiceNavigationPending } from "@/components/shared/service-navigation-pending"
 import { LoadingImage } from "@/components/shared/loading-image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -102,6 +103,7 @@ export function ServiceCards({
                   )}
                 </div>
               </div>
+              {slug !== "other" && <ServiceNavigationPending />}
             </Link>
           )
         )}

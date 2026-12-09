@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { homeMetadata, pageMetadata, rootMetadata, websiteJsonLd } from "./index"
+import { homeMetadata, organizationJsonLd, pageMetadata, rootMetadata, websiteJsonLd } from "./index"
 import { publishedProjects } from "@/config/projects"
 import { serviceSeo } from "@/config/service-seo"
-import { primaryServiceIds, serviceCatalog } from "@/config/service-catalog"
+import { primaryServiceIds, serviceCatalog, telegramMiniAppPrice } from "@/config/service-catalog"
 import sitemap from "@/app/sitemap"
 import robots from "@/app/robots"
 
@@ -16,7 +16,8 @@ describe("SEO foundation", () => {
 
   it("keeps homepage search and social titles aligned", () => {
     const metadata = homeMetadata()
-    expect(metadata.title).toEqual({ absolute: metadata.openGraph?.title })
+    expect(metadata.title).toEqual({ absolute: "PulsarWeb — Разработка сайтов на заказ" })
+    expect(metadata.openGraph?.title).toBe("PulsarWeb — Разработка сайтов на заказ")
     expect(metadata.twitter?.title).toEqual(metadata.openGraph?.title)
     expect(metadata.alternates?.canonical).toBe("/")
     expect(metadata.robots).toBeUndefined()
@@ -26,6 +27,7 @@ describe("SEO foundation", () => {
     vi.stubEnv("NEXT_PUBLIC_DEMO_MODE", "true")
     expect(rootMetadata().robots).toEqual({ index: false, follow: false })
     expect(pageMetadata("Test", "Test page", "/cases").robots).toEqual({ index: false, follow: false })
+    expect(pageMetadata("Test", "Test page", "/start", { index: false }).robots).toEqual({ index: false, follow: false })
     expect(sitemap()).toEqual([])
     expect(robots()).toEqual({ rules: { userAgent: "*", allow: "/", disallow: ["/api/"] } })
   })
@@ -38,6 +40,7 @@ describe("SEO foundation", () => {
     for (const slug of primaryServiceIds) {
       expect(serviceSeo(slug).description).toContain(serviceCatalog[slug].priceLabel)
     }
+    expect(serviceSeo("telegram").description).toContain(telegramMiniAppPrice)
     expect(new Set(primaryServiceIds.map((slug) => serviceSeo(slug).title)).size).toBe(primaryServiceIds.length)
   })
 
@@ -90,7 +93,16 @@ describe("SEO foundation", () => {
     expect(urls.some((url) => url.pathname === "/cases/pulsar-vpn")).toBe(
       true
     )
-    expect(robots().rules).toMatchObject({ disallow: ["/api/"] })
+    expect(urls.some((url) => url.pathname === "/start")).toBe(false)
+    expect(pageMetadata("Test", "Test page", "/start", { index: false }).robots).toEqual({ index: false, follow: true })
+    expect(robots().rules).toEqual([
+      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      {
+        userAgent: ["OAI-SearchBot", "YandexAdditional", "YandexAdditionalBot"],
+        allow: "/",
+        disallow: ["/api/"],
+      },
+    ])
   })
 
   it("publishes website identity without fictional organization details", () => {
@@ -98,8 +110,15 @@ describe("SEO foundation", () => {
       "@type": "WebSite",
       url: "https://studio.example",
       inLanguage: "ru",
+      publisher: { "@id": "https://studio.example/#organization" },
     })
-    expect(websiteJsonLd()).not.toContain("legalName")
-    expect(websiteJsonLd()).not.toContain("taxID")
+    expect(JSON.parse(organizationJsonLd())).toMatchObject({
+      "@type": "Organization",
+      "@id": "https://studio.example/#organization",
+      name: "PulsarWeb",
+      areaServed: { "@type": "Country", name: "Россия" },
+    })
+    expect(organizationJsonLd()).not.toContain("legalName")
+    expect(organizationJsonLd()).not.toContain("taxID")
   })
 })

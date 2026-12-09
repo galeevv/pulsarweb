@@ -6,8 +6,8 @@ import { Separator } from "@/components/ui/separator"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
-  "О студии",
-  "PulsarWeb — студия веб-разработки. Создаём сайты, интернет-магазины и Telegram-продукты для бизнеса — от идеи до запуска.",
+  "О студии веб-разработки",
+  "PulsarWeb разрабатывает сайты и Telegram-решения для бизнеса в России. Общайтесь напрямую с разработчиком и получите поддержку после запуска.",
   "/about"
 )
 

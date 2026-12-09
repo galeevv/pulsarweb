@@ -38,13 +38,15 @@ function socialMetadata(
 export function pageMetadata(
   title: string,
   description: string,
-  path: string
+  path: string,
+  { index = true }: { index?: boolean } = {}
 ): Metadata {
+  const isDemo = process.env.NEXT_PUBLIC_DEMO_MODE === "true"
   return {
     title,
     description,
-    ...(process.env.NEXT_PUBLIC_DEMO_MODE === "true"
-      ? { robots: { index: false, follow: false } }
+    ...(isDemo || !index
+      ? { robots: { index: false, follow: !isDemo } }
       : {}),
     alternates: { canonical: path },
     ...socialMetadata(`${title} — ${site.name}`, description, path),
@@ -76,12 +78,28 @@ export function rootMetadata(): Metadata {
 }
 
 export function websiteJsonLd(): string {
+  const url = getServerEnv().SITE_URL
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
-    url: getServerEnv().SITE_URL,
+    url,
     description: site.description,
     inLanguage: site.language,
+    publisher: { "@id": new URL("/#organization", url).href },
+  }).replace(/</g, "\\u003c")
+}
+
+export function organizationJsonLd(): string {
+  const url = getServerEnv().SITE_URL
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": new URL("/#organization", url).href,
+    name: site.name,
+    url,
+    description: site.description,
+    areaServed: { "@type": "Country", name: site.areaServed },
+    sameAs: [site.telegramChannelUrl],
   }).replace(/</g, "\\u003c")
 }

@@ -1,6 +1,6 @@
 import { MarketingHero } from "@/components/shared/marketing-hero"
 import { ButtonLink } from "@/components/shared/button-link"
-import { homeMetadata, websiteJsonLd } from "@/lib/seo"
+import { homeMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 import { Section } from "@/components/layout/section"
 import { DeliveryProcess } from "@/components/shared/delivery-process"
 import { LatestProjects } from "@/components/shared/latest-projects"
@@ -17,6 +17,10 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: websiteJsonLd() }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: organizationJsonLd() }}
       />
       <MarketingHero labelledBy="hero-title">
         <HomeBadge className="bg-transparent" large>Веб студия</HomeBadge>

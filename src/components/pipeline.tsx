@@ -53,6 +53,7 @@ export interface PipelineHandle {
 export interface PipelineProps {
   nodes?: PipelineNode[];
   ariaLabel?: string;
+  fallback?: ReactNode;
   edges?: [string, string][];
   direction?: "auto" | "horizontal" | "vertical";
   theme?: "auto" | "light" | "dark";
@@ -483,6 +484,7 @@ const Pipeline = forwardRef<PipelineHandle, PipelineProps>(function Pipeline(
   {
     nodes = DEFAULT_NODES,
     ariaLabel,
+    fallback,
     edges = DEFAULT_EDGES,
     direction = "auto",
     theme = "auto",
@@ -850,8 +852,8 @@ const Pipeline = forwardRef<PipelineHandle, PipelineProps>(function Pipeline(
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={ariaLabel ?? `Workflow: ${summary}`}
+      role={layout || !fallback ? "img" : undefined}
+      aria-label={layout || !fallback ? (ariaLabel ?? `Workflow: ${summary}`) : undefined}
       className={cn("relative isolate w-full select-none", className)}
       style={{
         height: total,
@@ -1089,7 +1091,7 @@ const Pipeline = forwardRef<PipelineHandle, PipelineProps>(function Pipeline(
             );
           })}
         </>
-      ) : null}
+      ) : fallback}
     </div>
   );
 });

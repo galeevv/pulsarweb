@@ -1,10 +1,11 @@
+import { CardIcon } from "@/components/shared/card-icon"
 import { LoadingImage } from "@/components/shared/loading-image"
 import { Section } from "@/components/layout/section"
 import { ButtonLink } from "@/components/shared/button-link"
 import { HomeBadge } from "@/components/shared/home-badge"
 import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { LandingCardOrbit } from "@/components/shared/landing-card-orbit"
-import { MarketingHero } from "@/components/shared/marketing-hero"
+import { ServiceHeroLayout } from "@/components/shared/service-hero-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Pipeline, type PipelineNode } from "@/components/pipeline"
 import { WhyPulsarWeb } from "@/components/shared/why-pulsarweb"
@@ -33,9 +34,7 @@ function FeatureCards({ items, visualSide = "left" }: { items: readonly ServiceF
             visual && "gap-4 sm:grid sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:items-center"
           )}>
             <CardHeader className={cn("gap-3", visual && "max-sm:order-last")}>
-              <div className="grid size-10 place-items-center rounded-xl bg-background text-foreground">
-                <Icon className="size-5" aria-hidden="true" />
-              </div>
+              <CardIcon icon={Icon} />
               <CardTitle><h3 className="text-xl tracking-tight">{title}</h3></CardTitle>
               <CardDescription className="max-w-md text-base leading-relaxed">{description}</CardDescription>
             </CardHeader>
@@ -60,35 +59,33 @@ export function ServicePageTemplate({ serviceId, content }: {
 
   return (
     <>
-      <MarketingHero labelledBy="service-title">
-        <div className="grid w-full items-center justify-items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="flex w-full min-w-0 flex-col items-center gap-5 lg:items-start lg:text-left">
-            <HomeBadge className="bg-transparent">{content.badge ?? "Разработка под ключ"}</HomeBadge>
-            <h1 id="service-title" aria-label={service.shortTitle} className="home-hero-title break-normal hyphens-none">
-              <HomeSectionReveal text={service.shortTitle} className="inline" />
-            </h1>
-            <p className="max-w-md text-base leading-relaxed text-foreground/90 sm:text-lg">
-              {service.description}
-            </p>
-            <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 lg:justify-start">
-              <p className="text-2xl font-medium tracking-tight sm:text-3xl">{service.priceLabel}</p>
-              <p className="text-sm text-muted-foreground">{duration}</p>
-            </div>
-            {"priceNote" in service && <p className="text-sm text-muted-foreground">{service.priceNote}</p>}
-            <ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink>
-          </div>
-          <div className="marketing-surface relative aspect-video w-full max-w-[42rem] overflow-hidden bg-muted ring-1 ring-border">
-            <LoadingImage
-              src={image.src}
-              alt={image.alt}
-              fill
-              loading="eager"
-              sizes="(max-width: 703px) calc(100vw - 32px), (max-width: 1023px) 672px, (max-width: 1400px) 50vw, 672px"
-              className="object-cover"
-            />
-          </div>
+      <ServiceHeroLayout
+        labelledBy="service-title"
+        media={
+          <LoadingImage
+            src={image.src}
+            alt={image.alt}
+            fill
+            loading="eager"
+            sizes="(max-width: 703px) calc(100vw - 32px), (max-width: 1023px) 672px, (max-width: 1400px) 50vw, 672px"
+            className="object-cover"
+          />
+        }
+      >
+        <HomeBadge className="bg-transparent">{content.badge ?? "Разработка под ключ"}</HomeBadge>
+        <h1 id="service-title" aria-label={service.shortTitle} className="home-hero-title break-normal hyphens-none">
+          <HomeSectionReveal text={service.shortTitle} className="inline" />
+        </h1>
+        <p className="max-w-md text-base leading-relaxed text-foreground/90 sm:text-lg">
+          {service.description}
+        </p>
+        <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 lg:justify-start">
+          <p className="text-2xl font-medium tracking-tight sm:text-3xl">{service.priceLabel}</p>
+          <p className="text-sm text-muted-foreground">{duration}</p>
         </div>
-      </MarketingHero>
+        {"priceNote" in service && <p className="text-sm text-muted-foreground">{service.priceNote}</p>}
+        <ButtonLink href={requestHref} className="w-full sm:w-auto">{requestLabel}</ButtonLink>
+      </ServiceHeroLayout>
 
       <Section aria-labelledby="landing-use-cases">
         <h2 id="landing-use-cases" aria-label={useCasesTitle} className="home-section-title mb-12 md:mb-16">
@@ -113,6 +110,21 @@ export function ServicePageTemplate({ serviceId, content }: {
               ariaLabel={`${content.ongoingSupport ? "Этапы работы" : "Этапы проекта"}: ${stages.map(([title]) => title).join(", ")}`}
               theme="dark"
               accentColor="var(--primary)"
+              fallback={
+                <ol className="absolute inset-0 grid content-center gap-3 px-3 @min-[744px]:grid-cols-4 @min-[744px]:gap-4 sm:px-4">
+                  {pipelineNodes.map(({ id, title, description }, index) => (
+                    <li key={id} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-background px-3 py-2">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-xs text-muted-foreground" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium">{title}</p>
+                        <p className="text-xs text-muted-foreground">{description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              }
               height={110}
               className="min-h-[388px] @min-[744px]:min-h-[110px]"
             />

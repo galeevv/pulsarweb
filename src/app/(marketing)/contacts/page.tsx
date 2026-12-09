@@ -11,7 +11,7 @@ import { getTelegramOwnerContact } from "@/lib/env/server"
 
 export const metadata = pageMetadata(
   "Контакты",
-  "Свяжитесь с PulsarWeb: обсудите разработку сайта или Telegram Mini App в заявке или напрямую в Telegram.",
+  "Обсудите разработку сайта, интернет-магазина, Telegram-решения или сопровождение. Оставьте заявку или напишите PulsarWeb напрямую в Telegram.",
   "/contacts"
 )
 export default async function ContactsPage({

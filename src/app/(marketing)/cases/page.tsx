@@ -3,7 +3,7 @@ import { LatestProjects } from "@/components/shared/latest-projects"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
-  "Кейсы",
+  "Кейсы веб-разработки",
   "Портфолио PulsarWeb: сайты, веб-приложения и Telegram-продукты. Интерфейсы, технологии и задачи, решённые в каждом кейсе.",
   "/cases"
 )

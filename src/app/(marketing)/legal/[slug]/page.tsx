@@ -20,14 +20,12 @@ export async function generateMetadata({ params }: LegalPageProps) {
   const { slug } = await params
   const document = getLegalDocument(slug)
   if (!document) notFound()
-  return {
-    ...pageMetadata(
-      document.title,
-      document.description,
-      "/legal/" + document.slug
-    ),
-    robots: { index: false, follow: true },
-  }
+  return pageMetadata(
+    document.title,
+    document.description,
+    "/legal/" + document.slug,
+    { index: false }
+  )
 }
 
 const email = "support@pulsarweb.dev"

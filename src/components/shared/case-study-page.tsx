@@ -1,3 +1,4 @@
+import { CardIcon } from "@/components/shared/card-icon"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { LoadingImage } from "@/components/shared/loading-image"
 import { ArrowDown, Globe, type LucideIcon } from "lucide-react"
@@ -97,9 +98,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
             <li key={title} className="min-w-0">
               <Card className="marketing-surface h-full bg-background ring-1 ring-border">
                 <CardHeader className="gap-3">
-                  <span className="mb-2 grid size-11 place-items-center rounded-xl bg-muted text-foreground" aria-hidden="true">
-                    <Icon className="size-5" />
-                  </span>
+                  <CardIcon icon={Icon} className="mb-2" />
                   <CardTitle>
                     <h3 className="text-xl tracking-tight xl:text-2xl">{title}</h3>
                   </CardTitle>

@@ -25,6 +25,8 @@ type ServiceSummary = {
   priceNote?: string
 }
 
+export const telegramMiniAppPrice = "от 40 000 ₽"
+
 export const serviceCatalog = {
   "landing-pages": {
     title: "Лендинг под рекламу",
@@ -53,8 +55,8 @@ export const serviceCatalog = {
     priceLabel: "от 45 000 ₽",
   },
   ecommerce: {
-    title: "Интернет-магазин",
-    shortTitle: "Интернет-магазины",
+    title: "Интернет магазины",
+    shortTitle: "Интернет магазины",
     description:
       "Каталог, карточки товаров, корзина, оплата и управление заказами.",
     cardDescription: "Каталог, корзина, оплата и заказы.",
@@ -77,7 +79,7 @@ export const serviceCatalog = {
     kind: "PROJECT",
     image: "telegram-bloom",
     priceLabel: "от 20 000 ₽",
-    priceNote: "Для бота. Mini App — от 40 000 ₽.",
+    priceNote: `Для бота. Mini App — ${telegramMiniAppPrice}.`,
   },
   support: {
     title: "Сопровождение",

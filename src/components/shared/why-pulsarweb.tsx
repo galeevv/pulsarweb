@@ -1,3 +1,4 @@
+import { CardIcon } from "@/components/shared/card-icon"
 import { Gift, MessageCircle, Send } from "lucide-react"
 import { HomeSectionReveal } from "@/components/shared/home-section-reveal"
 import { Section } from "@/components/layout/section"
@@ -43,7 +44,7 @@ export function WhyPulsarWeb({
             <SupportCoinsBackground />
             <CardContent className="relative flex min-h-60 flex-col gap-5 sm:min-h-72">
               <div className="flex items-center gap-3">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background/5"><Gift className="size-5" aria-hidden="true" /></div>
+                <CardIcon icon={Gift} />
                 <div><p className="font-medium">Подарок от PulsarWeb</p><p className="text-xs text-background/65">Включён в разработку</p></div>
               </div>
               <Separator className="bg-background/15" />
@@ -64,7 +65,7 @@ export function WhyPulsarWeb({
         <Card className="marketing-surface gap-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid ring-0 [--card-spacing:--spacing(8)] sm:[--card-spacing:--spacing(10)] lg:col-span-3">
           <CardContent className="flex min-h-60 flex-col gap-5 sm:min-h-72">
             <div className="flex items-center gap-3">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary"><MessageCircle className="size-5" aria-hidden="true" /></div>
+              <CardIcon icon={MessageCircle} />
               <div><p className="font-medium">Ваш разработчик</p><p className="text-xs text-muted-foreground">PulsarWeb</p></div>
             </div>
             <Separator />

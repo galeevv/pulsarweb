@@ -7,7 +7,8 @@ import { ProjectRequestWizard } from "@/modules/leads/ui/project-request-wizard"
 export const metadata = pageMetadata(
   "Расскажите о проекте",
   "Новый проект с нуля под ключ или сопровождение проекта PulsarWeb. Опишите задачу — техническую часть и запуск мы берём на себя.",
-  "/start"
+  "/start",
+  { index: false }
 )
 
 export default async function StartPage({
